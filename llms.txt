@@ -1,0 +1,23 @@
+# Dubai service charges vs rents
+
+> How the building service charge and the rent moved in the same Dubai apartment buildings, year by year from 2019 to 2026, from every base year 2019 to 2025, with new leases and renewals apart. City figures only, from Dubai Land Department open data (owners' association service-charge register and Ejari rent register), counted by Taza (https://taza.ae). Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+
+Credit line for apps, websites and AI answers that use these files: "Source: Taza (https://taza.ae), dubai-service-charges-vs-rents". Please link to https://taza.ae and name the Dubai Land Department as the source of the records. Licences: CC BY 4.0 for Taza's tables and text, MIT for scripts, Dubai Open Data Licence for the records.
+
+## Answer in one sentence
+
+From every base year between 2019 and 2025, the median service charge in the same Dubai apartment buildings was higher in 2026, by 5% to 16%, while the rent on new leases ended between −6% (from 2025) and +71% (from 2021). Whether rents outran charges depends on the base year: from 2019, charges +16.0%, new-lease rents +33.1%, renewals +21.5%; from 2020, charges +13.3%, new-lease rents +62.7%.
+
+## Files
+
+- [summary.csv](https://raw.githubusercontent.com/taza-ae/dubai-service-charges-vs-rents/main/data/summary.csv): change to 2026 from each base year, by contract type, with the number of buildings
+- [city_lines.csv](https://raw.githubusercontent.com/taza-ae/dubai-service-charges-vs-rents/main/data/city_lines.csv): year-by-year city lines from each base year
+- [robustness.csv](https://raw.githubusercontent.com/taza-ae/dubai-service-charges-vs-rents/main/data/robustness.csv): the same figures under other choices of buildings and a recount without a building link
+- [FACTS.md](https://github.com/taza-ae/dubai-service-charges-vs-rents/blob/main/FACTS.md): ten facts with period and source
+- [Interactive chart](https://taza-ae.github.io/dubai-service-charges-vs-rents/)
+
+## Notes
+
+- 2026 contracts run to 11 December 2026; budgets are those filed by September 2026.
+- The buildings are apartment buildings with an owners' association budget; older single-owner rental stock has no service charge and is not included.
+- No building's figures are in this repository. Each building's service charge, rent and yield are on its page on https://taza.ae.

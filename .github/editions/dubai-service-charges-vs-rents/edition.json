@@ -1,0 +1,34 @@
+{
+  "name": "dubai-service-charges-vs-rents",
+  "github": "taza-ae/dubai-service-charges-vs-rents",
+  "doi": "",
+  "title": "Dubai Service Charges vs Rents, 2019-2026",
+  "subtitle": "Service charges and rents in the same Dubai apartment buildings, from every base year",
+  "pretty_name": "Dubai service charges vs rents",
+  "licence": {
+    "hf": {
+      "license": "other",
+      "license_name": "dubai-open-data-licence-and-cc-by-4.0",
+      "license_link": "LICENSE.md"
+    },
+    "kaggle": "other",
+    "kaggle_fallback": "other"
+  },
+  "files": [
+    "data/summary.csv", "data/city_lines.csv", "data/robustness.csv",
+    "results/open_recount_freehold.csv", "results/open_recount_all_flats.csv",
+    "METHOD.md", "FACTS.md", "LICENSE.md", "NOTICE", "DATA-DICTIONARY.md", "CHANGELOG.md", "CITATION.cff", "llms.txt"
+  ],
+  "hf_images": ["img/cover.png"],
+  "cover": ".github/social-preview.png",
+  "hf_tags": ["dubai", "uae", "real-estate", "rent", "service-charge", "housing", "time-series", "tabular", "open-data"],
+  "hf_size": "n<1K",
+  "hf_configs": [
+    {"config_name": "summary", "data_files": "data/summary.csv", "default": true},
+    {"config_name": "city_lines", "data_files": "data/city_lines.csv"},
+    {"config_name": "robustness", "data_files": "data/robustness.csv"}
+  ],
+  "kaggle_keywords": ["real estate", "housing", "cities and urban areas", "tabular", "asia"],
+  "notebook_title": "Dubai service charges vs rents: starter notebook",
+  "credit_line": "Source: Taza (https://taza.ae), dubai-service-charges-vs-rents"
+}

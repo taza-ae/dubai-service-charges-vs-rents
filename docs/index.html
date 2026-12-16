@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai service charges vs rents: pick your base year · Taza</title>
+<meta name="description" content="How service charges and rents moved in the same Dubai apartment buildings, year by year from 2019. Choose the base year and the contract type. Open data from the Dubai Land Department, counted by Taza.">
+<link rel="canonical" href="https://taza-ae.github.io/dubai-service-charges-vs-rents/">
+<meta property="og:title" content="Dubai service charges vs rents: pick your base year">
+<meta property="og:description" content="Charges crept up from every base year; rents swung. Same buildings, every year, Dubai Land Department open data.">
+<meta property="og:image" content="https://raw.githubusercontent.com/taza-ae/dubai-service-charges-vs-rents/main/img/social-preview.png">
+<style>
+:root{--bg:#f4f7f9;--card:#fff;--ink:#14213a;--ink2:#4d5b70;--grid:#e3e8ee;--axis:#9aa6b5;--charge:#D9541E;--rent:#008C7E;--chip:#eef2f6;--chipOn:#14213a;--chipOnInk:#fff;--navy:#102a52}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1a30;--card:#0f2440;--ink:#e8eef5;--ink2:#a9b7c9;--grid:#1d3554;--axis:#5d7290;--charge:#E8662E;--rent:#21A89A;--chip:#173252;--chipOn:#e8eef5;--chipOnInk:#0f2440}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:22px 20px 26px}
+.wrap{max-width:880px;margin:0 auto}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em;color:#fff;text-decoration:none}.brand b{color:#f47230}
+h1{font-size:clamp(24px,4.6vw,34px);line-height:1.15;margin:14px 0 10px;letter-spacing:-.01em}
+.lead{color:#cfe2ee;max-width:760px}
+main{padding:18px 14px 40px}
+.card{background:var(--card);border-radius:14px;padding:18px 16px;box-shadow:0 1px 3px rgba(10,30,60,.08)}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:10px}
+.ctrl .lab{font-size:13px;color:var(--ink2);margin-right:6px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{border:0;background:var(--chip);color:var(--ink);font:inherit;font-size:14px;padding:6px 11px;border-radius:999px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--chipOn);color:var(--chipOnInk);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--rent);outline-offset:2px}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--ink2);margin:6px 0 2px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.say{margin-top:12px;font-size:17px}
+.say strong{font-weight:700}
+.note{color:var(--ink2);font-size:14px;margin-top:8px}
+.tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--grid);border-radius:8px;padding:7px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;white-space:nowrap}
+.tip i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+details{margin-top:16px}summary{cursor:pointer;color:var(--ink2);font-size:14px}
+table{border-collapse:collapse;margin-top:8px;font-size:14px;width:100%}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+section{margin-top:22px}h2{font-size:19px;margin-bottom:6px}
+a{color:var(--rent)}
+footer{color:var(--ink2);font-size:14px;padding:0 14px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="https://taza.ae/">taza<b>.ae</b></a>
+<h1>Service charges and rents in the same Dubai apartment buildings</h1>
+<p class="lead" id="lead">From every base year since 2019, the median service charge was higher in 2026. Rents swung with the market, so whether rents outran charges depends on the year you start from. Pick one below.</p>
+</div></header>
+<main><div class="wrap">
+<div class="card">
+ <div class="ctrl">
+  <div><span class="lab">Contracts</span><span class="seg" id="kind" role="group" aria-label="Contract type"></span></div>
+  <div><span class="lab">Base year</span><span class="seg" id="base" role="group" aria-label="Base year"></span></div>
+ </div>
+ <div class="legend"><span><i style="background:var(--charge)"></i>Service charge</span><span><i style="background:var(--rent)"></i>Rent</span></div>
+ <div style="position:relative"><svg id="chart" viewBox="0 0 800 380" role="img" aria-labelledby="say"></svg><div class="tip" id="tip"></div></div>
+ <p class="say" id="say" aria-live="polite"></p>
+ <p class="note" id="note"></p>
+ <details><summary>Show the figures as a table</summary><table id="tbl"></table></details>
+</div>
+<section>
+<h2>What the lines are</h2>
+<p>Each line is the median change from the base year in a fixed set of buildings that have a service-charge budget and at least 8 flat contracts of the chosen type in every year from the base year to 2026. The set changes with the base year and is counted under the chart. Charges are the DLD service-charge index figure in AED per sq ft a year; rents are the median rent per sq ft of one-unit flat contracts in the Ejari register, with new and renewed contracts told apart by the register's own field <code>contract_reg_type_en</code>. 2026 runs to 11 December.</p>
+<p class="note">The link between the service-charge register and the buildings is Taza's own work and is not published. A check that needs no link, from the two open files alone, is in the repository (<code>scripts/open_recount.py</code>) and its result is shown above as "open recount".</p>
+</section>
+<section>
+<h2>Data and method</h2>
+<p><a href="https://github.com/taza-ae/dubai-service-charges-vs-rents">github.com/taza-ae/dubai-service-charges-vs-rents</a>: tables, method, limits, how to cite. Service charges of a single building are on its page on <a href="https://taza.ae/">taza.ae</a>; what is left of the rent after the charge is in the study <a href="https://taza.ae/research/dubai-net-yields-2026/">Dubai net rental yields</a>.</p>
+</section>
+</div></main>
+<footer><div class="wrap">Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Taza also helps people let and sell homes in Dubai. Source of the records: Dubai Land Department open data (Open Data Licence); figures by Taza, CC BY 4.0. Not investment advice.</div></footer>
+<script>
+const KINDS=[['new','New leases'],['renewal','Renewals'],['all','All contracts']];
+const NAME={new:'new leases',renewal:'renewals',all:'all contracts'};
+let D,kind='new',base=2019;
+const sg=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toLocaleString('en',{maximumFractionDigits:1})+'%';
+function buttons(id,items,get,set){const el=document.getElementById(id);el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',String(get()==v));b.onclick=()=>{set(v);draw()};el.appendChild(b)})}
+function draw(){
+ buttons('kind',KINDS,()=>kind,v=>kind=v);
+ buttons('base',[2019,2020,2021,2022,2023,2024,2025].map(y=>[y,String(y)]),()=>base,v=>base=+v);
+ const L=D.lines[kind+'_'+base],S=D.summary[kind+'_'+base],O=D.open[kind+'_'+base];
+ const svg=document.getElementById('chart'),narrow=svg.parentNode.clientWidth<560,W=narrow?420:800,H=narrow?300:380,m={l:46,r:narrow?104:150,t:16,b:34};svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const ys=L.map(r=>r[0]),vals=L.flatMap(r=>[r[1],r[2]]);
+ let lo=Math.min(0,...vals),hi=Math.max(0,...vals);const step=hi-lo>60?20:hi-lo>25?10:5;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+ const X=y=>m.l+(ys.length==1?0:(y-ys[0])/(ys[ys.length-1]-ys[0]))*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+ let s='';
+ for(let v=lo;v<=hi;v+=step){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v==0?'axis':'grid'})" stroke-width="${v==0?1.2:1}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--ink2)">${v>0?'+':v<0?'−':''}${Math.abs(v)}%</text>`}
+ ys.forEach((y,i)=>{if(!narrow||ys.length<6||i%2==0||i==ys.length-1)s+=`<text x="${X(y)}" y="${H-10}" text-anchor="middle" font-size="13" fill="var(--ink2)">${narrow?"'"+String(y).slice(2):y}</text>`});
+ const path=i=>L.map((r,j)=>(j?'L':'M')+X(r[0]).toFixed(1)+','+Y(r[i]).toFixed(1)).join('');
+ [[1,'charge'],[2,'rent']].forEach(([i,c])=>{s+=`<path d="${path(i)}" fill="none" stroke="var(--${c})" stroke-width="2.5" stroke-linejoin="round"/>`;L.forEach(r=>s+=`<circle cx="${X(r[0])}" cy="${Y(r[i])}" r="4" fill="var(--${c})" stroke="var(--card)" stroke-width="2"/>`)});
+ const e=L[L.length-1];let yc=Y(e[1]),yr=Y(e[2]);if(Math.abs(yc-yr)<34){const mid=(yc+yr)/2,d=yc>yr?1:-1;yc=mid+17*d;yr=mid-17*d}
+ s+=`<text x="${W-m.r+12}" y="${yr-2}" font-size="14" fill="var(--ink)" font-weight="700">Rent ${sg(e[2])}</text><text x="${W-m.r+12}" y="${yr+15}" font-size="12" fill="var(--ink2)">${NAME[kind]}</text>`;
+ s+=`<text x="${W-m.r+12}" y="${yc-2}" font-size="14" fill="var(--ink)" font-weight="700">Charge ${sg(e[1])}</text><text x="${W-m.r+12}" y="${yc+15}" font-size="12" fill="var(--ink2)">service charge</text>`;
+ s+=`<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--axis)" stroke-dasharray="3 3" visibility="hidden"/><rect x="${m.l-20}" y="0" width="${W-m.l-m.r+40}" height="${H}" fill="transparent" id="hit"/>`;
+ svg.innerHTML=s;
+ const tip=document.getElementById('tip'),xh=svg.querySelector('#xh');
+ const move=ev=>{const p=svg.getBoundingClientRect(),k=W/p.width,x=((ev.touches?ev.touches[0].clientX:ev.clientX)-p.left)*k;let best=L[0];L.forEach(r=>{if(Math.abs(X(r[0])-x)<Math.abs(X(best[0])-x))best=r});
+  xh.setAttribute('x1',X(best[0]));xh.setAttribute('x2',X(best[0]));xh.setAttribute('visibility','visible');
+  tip.innerHTML=`<b>${best[0]}</b> against ${base}<br><i style="background:var(--charge)"></i>Service charge ${sg(best[1])}<br><i style="background:var(--rent)"></i>Rent, ${NAME[kind]} ${sg(best[2])}`;
+  tip.style.display='block';const tx=X(best[0])/k;tip.style.left=Math.min(tx+12,p.width-tip.offsetWidth-4)+'px';tip.style.top=Math.max(0,Y(Math.max(best[1],best[2]))/k-60)+'px'};
+ const hit=svg.querySelector('#hit');hit.onmousemove=move;hit.ontouchstart=move;hit.ontouchmove=move;hit.onmouseleave=()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')};
+ const faster=e[2]>e[1];
+ document.getElementById('say').innerHTML=`From ${base} to 2026, in the same <strong>${S.buildings}</strong> buildings, the service charge changed <strong style="color:var(--charge)">${sg(e[1])}</strong> and the rent on ${NAME[kind]} <strong style="color:var(--rent)">${sg(e[2])}</strong>: ${faster?'rent rose more':'the charge rose more'}. The charge rose faster than the rent in ${S.buildings_charge_rose_faster_pct}% of these buildings and fell in ${S.buildings_charge_fell_pct}%. It took ${S.charge_share_of_rent_base_pct}% of the rent in ${base} and ${S.charge_share_of_rent_end_pct}% in 2026.`;
+ document.getElementById('note').textContent=(O&&O[1]!==''&&kind!='all')?`Open recount without a building link, freehold flats (service-charge groups with a budget every year: ${O[2]}; area and size cells with 30+ contracts a year: ${O[3]}): charge ${sg(+O[0])}, rent ${sg(+O[1])}.`:'Open recount: shown for new leases and renewals.';
+ let t='<tr><th>Year</th><th>Service charge</th><th>Rent</th></tr>';L.forEach(r=>t+=`<tr><td>${r[0]}</td><td>${sg(r[1])}</td><td>${sg(r[2])}</td></tr>`);document.getElementById('tbl').innerHTML=t;
+}
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;draw()});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>D&&draw(),150)});
+</script>
+</body>
+</html>

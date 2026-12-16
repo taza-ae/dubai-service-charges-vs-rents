@@ -1,0 +1,27 @@
+# Checks the tables on every push: columns, ranges, internal consistency, and that the charts rebuild unchanged.
+name: Check tables
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Data checks
+        run: python tests/check_tables.py
+      - name: Charts rebuild from the tables
+        run: |
+          python figures/build_charts.py
+          git diff --exit-code -- figures img
+      - name: Open recount script runs on a tiny sample
+        run: python tests/check_open_recount.py

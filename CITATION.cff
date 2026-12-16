@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these tables, please cite them as below and name the Dubai Land Department as the source of the records. Credit line: Source: Taza (https://taza.ae), dubai-service-charges-vs-rents"
+type: dataset
+title: "Dubai service charges vs rents, 2019 to 2026"
+abstract: >-
+  How service charges and rents moved in the same Dubai apartment buildings, year by year from 2019 to 2026, from every
+  base year, with new contracts and renewals apart. City lines only, calculated by Taza from open data of the Dubai Land
+  Department: the owners' association service-charge register and the Ejari rent register. No building-level figures.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "2026.12"
+date-released: "2026-12-17"
+url: "https://taza-ae.github.io/dubai-service-charges-vs-rents/"
+repository-code: "https://github.com/taza-ae/dubai-service-charges-vs-rents"
+license: CC-BY-4.0
+keywords:
+  - Dubai
+  - service charge
+  - rent
+  - residential property
+  - owners association
+  - Ejari
+  - open data
