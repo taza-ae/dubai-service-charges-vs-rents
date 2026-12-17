@@ -158,11 +158,15 @@ ways of reading them are shown here.
 
 ## More open data from Taza
 
-- [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields): yield before and after the service charge, by area
-- [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs): what owning and renting a home in Dubai costs, with sources
-- [dubai-open-property-data](https://github.com/taza-ae/dubai-open-property-data): field guide to the DLD open files and their traps
-- [dubai-property-codes](https://github.com/taza-ae/dubai-property-codes): the codes and labels of the DLD registers
-- All of it: [github.com/taza-ae](https://github.com/taza-ae) · Also on [Hugging Face](https://huggingface.co/taza-ae) and [Kaggle](https://www.kaggle.com/tazaae)
+- [Dubai net rental yields](https://github.com/taza-ae/dubai-net-rental-yields): rental yield of apartments by
+  area, before and after the building service charge
+- [What a salary rents in Dubai](https://github.com/taza-ae/dubai-rent-and-salary): city rents of new flat leases
+  by bedrooms, set against a monthly pay
+- [Dubai home running costs](https://github.com/taza-ae/dubai-home-running-costs): DEWA tariffs, the housing and
+  sewerage fees, Salik and parking as data, with Python and JavaScript libraries
+- [Dubai's official price and rent indices](https://github.com/taza-ae/dubai-official-indices): the published home
+  price and rent indices in one tidy table
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 Service charge per building on the map: [taza.ae](https://taza.ae/) · What is left of the rent after the charge:
 [Dubai net rental yields study](https://taza.ae/research/dubai-net-yields-2026/)
