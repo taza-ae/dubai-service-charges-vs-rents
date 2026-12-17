@@ -1,7 +1,7 @@
 {
-  "title": "Dubai service charges vs rents, 2019 to 2026",
+  "title": "Dubai service charges vs rents in the same apartment buildings",
   "upload_type": "dataset",
-  "description": "<p>How service charges and rents moved in the same Dubai apartment buildings, year by year from 2019 to 2026, from every base year 2019 to 2025, with new contracts and renewals apart. City lines only, with the number of buildings behind each line, tests of the building set and a recount from the two open registers that needs no building link.</p><p>Derived from Dubai Land Department open data on the Dubai Data portal (owners' association service-charge register and Ejari rent register). The Dubai Land Department has not reviewed or endorsed these figures. Credit: Source: Taza (https://taza.ae), dubai-service-charges-vs-rents.</p>",
+  "description": "<p>How service charges and rents moved in the same Dubai apartment buildings, year by year from 2019 to 2026, from every base year 2019 to 2025, with new contracts and renewals apart. City lines only, with the number of buildings behind each line, tests of the building set and a recount from the two open registers that needs no building link.</p><p>Derived from Dubai Land Department open data on the Dubai Data portal (owners' association service-charge register and Ejari rent register). The Dubai Land Department has not reviewed or endorsed these figures. Credit: Source: <a href=\"https://taza.ae/\">Taza</a>, dubai-service-charges-vs-rents.</p><p><a href=\"https://taza.ae/\">Taza</a> is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.</p>",
   "creators": [
     {
       "name": "Taza"
@@ -20,5 +20,32 @@
     "residential property",
     "Dubai Land Department",
     "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://taza-ae.github.io/dubai-service-charges-vs-rents/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/taza-ae/dubai-service-charges-vs-rents",
+      "relation": "isVariantFormOf",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/tazaae/dubai-service-charges-vs-rents",
+      "relation": "isVariantFormOf",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://taza.ae/open-data/",
+      "relation": "isPartOf",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/taza-ae",
+      "relation": "isPartOf",
+      "resource_type": "other"
+    }
   ]
 }
