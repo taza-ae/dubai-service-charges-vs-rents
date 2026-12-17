@@ -4,6 +4,8 @@
 
 # Dubai service charges vs rents
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25319439.svg)](https://doi.org/10.5281/zenodo.25319439)
+
 How the service charge and the rent moved in **the same Dubai apartment buildings**, year by year from 2019 to 2026, from
 every base year, with new leases and renewals apart. City lines from open records of the Dubai Land Department, counted by
 Taza.
@@ -20,6 +22,8 @@ contracts to 11 December 2026). Whether rents outran charges depends on the year
   <source media="(prefers-color-scheme: dark)" srcset="img/base-years-dark.svg">
   <img src="img/base-years-light.svg" alt="For each base year 2019 to 2025, the median change to 2026 in the same Dubai apartment buildings: the service charge rose 5% to 16% from every base year; the rent on new leases ranged from −6% (from 2025) to +71% (from 2021); renewals from +4% to +62%. The figures are in data/summary.csv." width="100%">
 </picture>
+
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25319439) · [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-service-charges-vs-rents) · [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-service-charges-vs-rents)
 
 ## The figures in short
 
@@ -192,7 +196,7 @@ and text CC BY 4.0, scripts MIT; the records stay under the Dubai Open Data Lice
 ## How to cite
 
 > Taza, "Dubai service charges vs rents, 2019 to 2026", December 2026,
-> https://github.com/taza-ae/dubai-service-charges-vs-rents. Source of the records: Dubai Land Department open data.
+> https://github.com/taza-ae/dubai-service-charges-vs-rents, https://doi.org/10.5281/zenodo.25319439. Source of the records: Dubai Land Department open data.
 
 ```bibtex
 @misc{taza_dubai_service_charges_vs_rents,
@@ -201,6 +205,7 @@ and text CC BY 4.0, scripts MIT; the records stay under the Dubai Open Data Lice
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/taza-ae/dubai-service-charges-vs-rents}},
+  doi          = {10.5281/zenodo.25319439},
   note         = {Source of the records: Dubai Land Department open data}
 }
 ```

@@ -14,6 +14,7 @@ version: "2026.12"
 date-released: "2026-12-17"
 url: "https://taza-ae.github.io/dubai-service-charges-vs-rents/"
 repository-code: "https://github.com/taza-ae/dubai-service-charges-vs-rents"
+doi: "10.5281/zenodo.25319439"
 license: CC-BY-4.0
 keywords:
   - Dubai
