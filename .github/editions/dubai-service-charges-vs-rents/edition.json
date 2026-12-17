@@ -68,6 +68,7 @@
     "asia"
   ],
   "notebook_title": "Dubai service charges vs rents: starter notebook",
+  "update_frequency": "annually",
   "sources": "Two Dubai Land Department open registers on the Dubai Data portal, under the Dubai Open Data Licence: owners' association service charges and rent contracts (Ejari).",
   "credit_line": "Source: Taza (https://taza.ae), dubai-service-charges-vs-rents",
   "notebook_tags": [
