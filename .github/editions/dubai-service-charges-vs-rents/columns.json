@@ -1,0 +1,99 @@
+{
+ "summary.csv": {
+  "description": "One row per base year (2019-2025) and contract type: how service charges and rents in the same Dubai apartment buildings changed from the base year to 2026. City figures only.",
+  "columns": {
+   "base_year": "Year the change is measured from, 2019 to 2025",
+   "end_year": "Year the change is measured to (2026; 2026 contracts run to 11 December)",
+   "contract_type": "new, renewal or all, from the rent register's field contract_reg_type_en (New, Renew, both)",
+   "buildings": "Buildings in the fixed set",
+   "charge_change_pct": "Median change of the service charge to 2026 (%)",
+   "rent_change_pct": "Median change of the rent per sq ft to 2026 (%)",
+   "gap_pts": "rent_change_pct minus charge_change_pct (percentage points)",
+   "gap_low90_pts": "Lower end of the 90% interval of the gap, 400 bootstrap draws of buildings (points)",
+   "gap_high90_pts": "Upper end of the 90% interval of the gap (points)",
+   "buildings_charge_rose_faster_pct": "Share of the buildings where the charge rose more than the rent (%)",
+   "buildings_charge_fell_pct": "Share of the buildings where the charge was lower in 2026 than in the base year (%)",
+   "charge_aed_psf_base": "Median service charge of the set in the base year (AED per sq ft a year)",
+   "charge_aed_psf_end": "Median service charge of the set in 2026 (AED per sq ft a year)",
+   "rent_aed_psf_base": "Median of the buildings' median rent in the base year (AED per sq ft a year)",
+   "rent_aed_psf_end": "Median of the buildings' median rent in 2026 (AED per sq ft a year)",
+   "charge_added_aed_psf": "Median amount of service charge added from the base year to 2026 (AED per sq ft a year)",
+   "rent_added_aed_psf": "Median amount of rent added from the base year to 2026 (AED per sq ft a year)",
+   "charge_share_of_rent_base_pct": "Median of the buildings' charge divided by rent in the base year (%)",
+   "charge_share_of_rent_end_pct": "Median of the buildings' charge divided by rent in 2026 (%)"
+  }
+ },
+ "city_lines.csv": {
+  "description": "Year-by-year city lines from each base year: change of the service charge and of rent in a fixed set of buildings. City figures only.",
+  "columns": {
+   "base_year": "Year the change is measured from, 2019 to 2025",
+   "contract_type": "new, renewal or all, from the rent register's field contract_reg_type_en (New, Renew, both)",
+   "year": "Year of the point, from base_year to 2026; 2026 contracts run to 11 December",
+   "buildings": "Buildings in the fixed set behind this line (the same in every year of the line)",
+   "charge_change_pct": "Median change of the service charge from base_year to year (%)",
+   "rent_change_pct": "Median change of the rent per sq ft from base_year to year (%)",
+   "contracts_in_year": "Rental contracts of this type in these buildings that started in year"
+  }
+ },
+ "robustness.csv": {
+  "description": "The change to 2026 under other choices of building set, weights and filters, plus the open recount, to show how much the result depends on the set.",
+  "columns": {
+   "base_year": "Year the change is measured from, 2019 to 2025",
+   "contract_type": "new, renewal or all; any for the charge-only test",
+   "test": "Name of the test; main repeats the main figure (tests are described in METHOD.md section 6)",
+   "buildings_or_cells": "Buildings in the set, or for the open recount the number of service-charge groups and of rent cells",
+   "charge_change_pct": "Median change of the service charge to 2026 (%)",
+   "rent_change_pct": "Median change of the rent per sq ft to 2026 (%); empty where the test has no rent side"
+  }
+ },
+ "open_recount_freehold.csv": {
+  "description": "Open recount from the two public DLD registers without any link between them: service-charge groups against freehold flat rents by area cell.",
+  "columns": {
+   "rent_scope": "freehold (contracts with is_free_hold = 1) or all flats",
+   "base_year": "Year the change is measured from, 2019 to 2025",
+   "end_year": "Year the change is measured to (2026; 2026 contracts run to 11 December)",
+   "contract_type": "new, renewal or all, from the rent register's field contract_reg_type_en (New, Renew, both)",
+   "charge_groups": "Residential service-charge groups with a full budget in every year from the base year to the end year",
+   "charge_change_pct": "Median change of their service charge (%)",
+   "rent_cells": "DLD area x property sub-type cells with 30+ contracts of this type in every year",
+   "rent_change_pct": "Median change of the cells' median rent per sq ft (%)"
+  }
+ },
+ "open_recount_all_flats.csv": {
+  "description": "The same open recount over all flat contracts, freehold or not.",
+  "columns": {
+   "rent_scope": "freehold (contracts with is_free_hold = 1) or all flats",
+   "base_year": "Year the change is measured from, 2019 to 2025",
+   "end_year": "Year the change is measured to (2026; 2026 contracts run to 11 December)",
+   "contract_type": "new, renewal or all, from the rent register's field contract_reg_type_en (New, Renew, both)",
+   "charge_groups": "Residential service-charge groups with a full budget in every year from the base year to the end year",
+   "charge_change_pct": "Median change of their service charge (%)",
+   "rent_cells": "DLD area x property sub-type cells with 30+ contracts of this type in every year",
+   "rent_change_pct": "Median change of the cells' median rent per sq ft (%)"
+  }
+ },
+ "METHOD.md": {
+  "description": "How the figures are made, the tests of the building set and the limits"
+ },
+ "FACTS.md": {
+  "description": "Ten short facts from the data, ready to quote with the source"
+ },
+ "LICENSE.md": {
+  "description": "Licences: Dubai Open Data Licence for the source registers, CC BY 4.0 for Taza's tables"
+ },
+ "NOTICE": {
+  "description": "Attribution notice for the source data"
+ },
+ "DATA-DICTIONARY.md": {
+  "description": "Every file and column explained"
+ },
+ "CHANGELOG.md": {
+  "description": "Versions of the dataset"
+ },
+ "CITATION.cff": {
+  "description": "How to cite this dataset"
+ },
+ "llms.txt": {
+  "description": "Short plain-text summary for AI assistants"
+ }
+}
