@@ -40,7 +40,7 @@ Method and limits: `METHOD.md`. Columns: `DATA-DICTIONARY.md`. Ten quotable fact
 
 ## Credit
 
-{{CREDIT}} Name the Dubai Land Department as the source of the records. Taza is a Dubai company that makes a free map of
+{{CREDIT}}. Name the Dubai Land Department as the source of the records. Taza is a Dubai company that makes a free map of
 Dubai homes and publishes open data and tools about the city; it also helps people let and sell homes in Dubai.
 Not investment advice.
 
