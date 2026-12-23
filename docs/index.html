@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dubai service charges vs rents: pick your base year · Taza</title>
 <meta name="description" content="How service charges and rents moved in the same Dubai apartment buildings, year by year from 2019. Choose the base year and the contract type. Open data from the Dubai Land Department, counted by Taza.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://taza-ae.github.io/dubai-service-charges-vs-rents/">
 <meta property="og:title" content="Dubai service charges vs rents: pick your base year">
 <meta property="og:description" content="Charges crept up from every base year; rents swung. Same buildings, every year, Dubai Land Department open data.">
@@ -41,6 +42,14 @@ th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--grid)}th:fi
 section{margin-top:22px}h2{font-size:19px;margin-bottom:6px}
 a{color:var(--rent)}
 footer{color:var(--ink2);font-size:14px;padding:0 14px 40px}
+
+.map-note{margin:24px 0 18px;border-inline-start:4px solid #36ae99;border-radius:10px;background:rgba(74,173,154,.10);padding:16px 20px;line-height:1.55;font-size:16px;text-align:start;overflow-wrap:anywhere}
+.map-note h2{color:inherit;font-size:1.13em;line-height:1.3;letter-spacing:-.02em;margin:0 0 7px}
+.map-note p{margin:0;color:inherit;font-size:inherit}
+.map-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.map-note a:hover{text-decoration-thickness:2px}
+html[lang=ar] .map-note [lang=en],html:not([lang=ar]) .map-note [lang=ar]{display:none}
+@media print{.map-note{display:none}}
 </style>
 </head>
 <body>
@@ -70,8 +79,12 @@ footer{color:var(--ink2);font-size:14px;padding:0 14px 40px}
 <h2>Data and method</h2>
 <p><a href="https://github.com/taza-ae/dubai-service-charges-vs-rents">github.com/taza-ae/dubai-service-charges-vs-rents</a>: tables, method, limits, how to cite. Service charges of a single building are on its page on <a href="https://taza.ae/">taza.ae</a>; what is left of the rent after the charge is in the study <a href="https://taza.ae/research/dubai-net-yields-2026/">Dubai net rental yields</a>.</p>
 </section>
+<aside class="map-note">
+<h2>How I compare two waterfront buildings</h2>
+<p>I start with a building in <a href="https://taza.ae/dubai/dubai-harbour/">Dubai Harbour</a> and one on <a href="https://taza.ae/dubai/bluewaters-island/">Bluewaters Island</a>. I multiply each annual charge per square foot by the area billed, then divide by that flat’s annual rent. That gives me the share of rent the charge takes in each building.</p>
+</aside>
 </div></main>
-<footer><div class="wrap">Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Taza also helps people let and sell homes in Dubai. Source of the records: Dubai Land Department open data (Open Data Licence); figures by Taza, CC BY 4.0. Not investment advice.</div></footer>
+<footer><div class="wrap">I build the Taza property map and publish my data and tools for Dubai. I also help people let and sell homes in Dubai through Taza. Source of the records: Dubai Land Department open data (Open Data Licence); figures by Taza, CC BY 4.0. Not investment advice.</div></footer>
 <script>
 const KINDS=[['new','New leases'],['renewal','Renewals'],['all','All contracts']];
 const NAME={new:'new leases',renewal:'renewals',all:'all contracts'};
