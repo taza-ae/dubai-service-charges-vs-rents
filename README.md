@@ -154,7 +154,7 @@ in those years and rose mostly from 2023. Starting at the bottom of the rent cyc
 **Why is 2019 the first year?** The DLD service-charge register has budgets for very few buildings before 2019.
 
 **Can I get the figures of one building?** Not in this repository. Each building's service charge, rent and yield are on its
-page on [taza.ae](https://taza.ae/).
+page on [taza.ae](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme).
 
 **Who made this?** Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the
 city. Taza also helps people let and sell homes in Dubai, so it has an interest in how owners read these figures; both
@@ -170,10 +170,10 @@ ways of reading them are shown here.
   sewerage fees, Salik and parking as data, with Python and JavaScript libraries
 - [Dubai's official price and rent indices](https://github.com/taza-ae/dubai-official-indices): the published home
   price and rent indices in one tidy table
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
-Service charge per building on the map: [taza.ae](https://taza.ae/) · What is left of the rent after the charge:
-[Dubai net rental yields study](https://taza.ae/research/dubai-net-yields-2026/)
+Service charge per building on the map: [taza.ae](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme) · What is left of the rent after the charge:
+[Dubai net rental yields study](https://taza.ae/research/dubai-net-yields-2026/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme)
 
 ## ملخص بالعربية
 
@@ -220,4 +220,4 @@ GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CI
 - Editions and corrections: [CHANGELOG.md](CHANGELOG.md). Questions: [open an issue](https://github.com/taza-ae/dubai-service-charges-vs-rents/issues/new) or write to info@taza.ae
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
-[taza.ae](https://taza.ae/)
+[taza.ae](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme)
