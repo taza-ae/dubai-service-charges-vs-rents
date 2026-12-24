@@ -72,7 +72,7 @@ choices ([robustness.csv](data/robustness.csv)); for new leases from 2019 and 20
 | A second, independently built set of buildings | +16.8% / +32.4% | +15.1% / +62.4% |
 | Charge over every building with a budget history | +15.7% / – | +13.3% / – |
 | 90% bootstrap interval of the rent − charge gap | 14.8 to 20.2 points | 47.2 to 51.7 points |
-| **Open recount, no building link, freehold flats** | +17.2% / +46.1% | +15.4% / +73.4% |
+| **Open recount, no building link, freehold flats** | +17.2% / +46.1% | +15.4% / +73.2% |
 
 The charge line hardly moves under any choice. With fixed buildings the rent line moves by a point or two; the base year
 moves it by tens of points. The open recount (below) groups contracts by area and size instead of following buildings, so
@@ -94,11 +94,11 @@ python scripts/open_recount.py --freehold-only \
 
 Result with the files of 22 September and 11 December 2026 ([results/](results/)): the charge over 527 service-charge
 groups with a budget every year rose **17.2%** from 2019 (main figure 16.0%), 15.4% from 2020 and 4.5% from 2025. Freehold
-rents rose 46.1% for new leases and 22.5% for renewals from 2019 (main figures 33.1% and 21.5%). Whether rent or charge rose
+rents rose 46.1% for new leases and 22.3% for renewals from 2019 (main figures 33.1% and 21.5%). Whether rent or charge rose
 more comes out the same as in the main figures for 13 of the 14 base-year and contract-type pairs; the 14th, renewals from
 2025, is a near tie both ways (charge +5.0% against rent +3.7% in the main figures; +4.5% against +5.8% here).
 
-Over all flats, freehold or not, renewals rose much less (9.2% from 2019): most older single-owner buildings have no
+Over all flats, freehold or not, renewals rose much less (9.4% from 2019): most older single-owner buildings have no
 service charge, and their renewals rose slowly.
 
 ## What is in it

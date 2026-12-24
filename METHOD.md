@@ -62,7 +62,7 @@ are on its page on [taza.ae](https://taza.ae/).
   contracts with `is_free_hold` = 1, which is where owners' associations and service charges exist.
 
 Its output is in `results/` and beside the main figures in `data/robustness.csv`. The charge side lands close to the main
-figures (+17.2% from 2019 against +16.0%). For freehold renewals the rent side lands close too (+22.5% against +21.5%).
+figures (+17.2% from 2019 against +16.0%). For freehold renewals the rent side lands close too (+22.3% against +21.5%).
 For new leases it runs higher (+46.1% against +33.1% from 2019), because an area-and-size cell is not a fixed set of
 buildings: new towers that enter a cell lift its median. Which of rent and charge rose more comes out the same as in the
 main figures for 13 of the 14 base-year and contract-type pairs; the 14th (renewals from 2025) is a near tie both ways.

@@ -5,8 +5,8 @@ This script needs no link between the two registers. It is the check any reader 
 
   charge side  every Residential property group of the owners' association service-charge register that has a full
                budget in every year from the base year to the end year; its charge is the sum of the Residential lines
-               minus "Income", with A/C, parking, meter and storage lines left out (the rule of the DLD service-charge
-               index, as stated in the dubai-net-rental-yields method); city line = median of the groups' changes.
+               minus "Income", with A/C, parking, meter and storage lines left out (as in the DLD service-charge
+               index); city line = median of the groups' changes.
   rent side    Ejari rental contracts for flats, one property per contract; cells are DLD area x the register's
                property sub-type (studio, 1 bed, ...) x the register's own field contract_reg_type_en (New / Renew);
                a cell is kept when it has 30+ contracts in every year from the base year to the end year;
@@ -87,11 +87,8 @@ def read_rents(paths, first_year, cutoff, freehold_only=False):
                     rent, sqm = float(r["annual_amount"]), float(r["actual_area"])
                 except ValueError:
                     continue
-                if sqm < 18 or not 8000 <= rent <= 3_000_000:
-                    continue
-                psf = rent / (sqm * SQFT_PER_SQM)
-                if 15 <= psf <= 700:
-                    cells[(r["area_id"], r["ejari_property_sub_type_en"], kind, int(d[:4]))].append(psf)
+                if sqm > 0 and rent > 0:   # nothing is trimmed: a median does not need it
+                    cells[(r["area_id"], r["ejari_property_sub_type_en"], kind, int(d[:4]))].append(rent / (sqm * SQFT_PER_SQM))
     return cells
 
 
