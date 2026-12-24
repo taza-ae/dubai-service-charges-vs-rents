@@ -58,7 +58,7 @@ Change to 2026 in a fixed set of buildings for each line ([summary.csv](data/sum
 
 ## Does it depend on the buildings chosen?
 
-Each line follows one fixed set of buildings: every building with a service-charge budget and 8 or more flat contracts of
+Each line follows one fixed set of buildings: every building with a service-charge budget and enough flat contracts of
 that type in **every** year from the base year to 2026. The count is in every row. The result was tested against other
 choices ([robustness.csv](data/robustness.csv)); for new leases from 2019 and 2020:
 
@@ -66,7 +66,7 @@ choices ([robustness.csv](data/robustness.csv)); for new leases from 2019 and 20
 |---|---|---|
 | Main (256 and 313 buildings) | +16.0% / +33.1% | +13.3% / +62.7% |
 | Base and end year only, not every year | +15.9% / +32.9% | +13.3% / +62.7% |
-| 5 or 15 contracts a year instead of 8 | +14.6 to 15.9% / +32.3 to 32.9% | +12.9 to 13.5% / +62.6 to 62.7% |
+| A lower and a higher minimum of contracts a year | +14.6 to 15.9% / +32.3 to 32.9% | +12.9 to 13.5% / +62.6 to 62.7% |
 | Buildings weighted by contracts | +15.7% / +33.5% | +14.5% / +64.8% |
 | Buildings with a one-year charge jump left out | +16.0% / +33.3% | +13.7% / +62.7% |
 | A second, independently built set of buildings | +16.8% / +32.4% | +15.1% / +62.4% |
@@ -122,9 +122,8 @@ s[s.contract_type == "new"][["base_year", "buildings", "charge_change_pct", "ren
 
 ## How the figures are made
 
-- **Service charge:** the DLD service-charge index figure, AED per sq ft a year (all Residential budget lines minus
-  "Income"; A/C, parking, meters and storage left out), as in the method of
-  [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields/blob/main/METHOD.md).
+- **Service charge:** the yearly charge for homes in the building's registered budget, AED per sq ft, counted the way the DLD
+  service-charge index states it. Charges billed by use are not in it.
 - **Rent:** median yearly rent per sq ft of Ejari flat contracts, one property per contract, by the year the contract
   starts. New and renewed contracts are told apart by the register's own field `contract_reg_type_en`.
 - **City line:** median over the fixed set of buildings of each building's change from the base year.

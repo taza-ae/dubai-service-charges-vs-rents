@@ -13,14 +13,13 @@ Both are published under the Dubai Open Data Licence. The year 2026 of the rent 
 
 ## 2. The two figures
 
-**Service charge.** The figure of the DLD service-charge index: the sum of a building's Residential budget lines in AED per
-sq ft a year, minus the line "Income", with unit A/C charges, parking, meter installation and storage units left out. This
-is the rule already stated in [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields/blob/main/METHOD.md);
-nothing is added to it here. A budget year counts only when the building has a full budget for it (five or more lines).
+**Service charge.** The yearly charge for homes in the building's registered budget, in AED per sq ft, counted the way the DLD
+service-charge index states it. Charges billed by use, such as the cooling of the flat itself, are not in it. A budget year
+counts only when the building has a full budget for it.
 
 **Rent.** Median yearly rent per sq ft of Ejari contracts for flats (property type Flat or Studio, usage Residential, one
-property per contract), with the cleaning limits of the yields method: rent AED 8,000 to 3,000,000 a year, AED 15 to 700 per
-sq ft, 18 sq m or more. A contract belongs to the calendar year in which it starts. **New contracts and renewals are told
+property per contract), with entries that cannot be the yearly rent of one flat left out. A contract belongs to the calendar
+year in which it starts. **New contracts and renewals are told
 apart by the register's own field `contract_reg_type_en` (values `New` and `Renew`)**; "all contracts" takes both together.
 
 ## 3. The same buildings through time
@@ -28,7 +27,7 @@ apart by the register's own field `contract_reg_type_en` (values `New` and `Rene
 For each base year (2019 to 2025) and each contract type, the set is every building that has:
 
 - a service-charge budget in **every** year from the base year to 2026, and
-- **8 or more** flat contracts of that type in **every** year from the base year to 2026.
+- enough flat contracts of that type for a median in **every** year from the base year to 2026.
 
 The set is fixed for that line: no building enters or leaves between the base year and 2026. Its size is in
 `data/summary.csv` (`buildings`) and shown under the interactive chart. The set changes with the base year, because fewer
@@ -48,8 +47,7 @@ comes from 400 bootstrap draws of buildings.
 
 ## 4. What is ours and is not published
 
-The service-charge register is organised by owners' association property groups, which do not map one to one onto the
-buildings of the land and rent registers. **Tying service-charge groups to buildings is Taza's own work, and
+The service-charge register and the rent register do not name buildings the same way. **Tying service-charge groups to buildings is Taza's own work, and
 neither the link, nor the list of buildings, nor any building's figure is published here.** The figures of a single building
 are on its page on [taza.ae](https://taza.ae/).
 
@@ -76,9 +74,9 @@ charge, are then included.
 | Test | What changes |
 |---|---|
 | `base_and_end_year_only` | buildings need data only in the base year and 2026, not every year between |
-| `min_5_contracts`, `min_15_contracts` | 5 or 15 contracts a year instead of 8 |
+| `min_5_contracts`, `min_15_contracts` | a lower and a higher minimum of contracts a year |
 | `contract_weighted` | buildings weighted by their contracts (mean of log changes) instead of equally |
-| `no_charge_jumps` | buildings whose charge ever fell by 40% or more or rose by 67% or more in one year are left out |
+| `no_charge_jumps` | buildings whose charge ever jumped up or down in one year are left out |
 | `end_2025_instead_of_2026` | the same set, read in 2025, as 2026 is a part year |
 | `second_building_set` | a second set of buildings, built independently of the main one |
 | `charge_all_buildings_with_history` | the charge line over every building with a budget history, with no rent condition |

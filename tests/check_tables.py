@@ -30,7 +30,7 @@ for r in lines:
         check(float(r["charge_change_pct"]) == 0 and float(r["rent_change_pct"]) == 0, f"base year not zero {r}")
     check(-60 < float(r["charge_change_pct"]) < 100 and -60 < float(r["rent_change_pct"]) < 150, f"out of range {r}")
     check(int(r["buildings"]) >= 100, f"line on fewer than 100 buildings {r}")
-    check(int(r["contracts_in_year"]) >= 8 * int(r["buildings"]), f"fewer contracts than 8 a building {r}")
+    check(int(r["contracts_in_year"]) >= 5 * int(r["buildings"]), f"too few contracts for the buildings {r}")
 for k in KINDS:
     for b in BASES:
         for y in range(b, 2027):

@@ -34,7 +34,7 @@ to 11 December 2026.
 | `data/robustness.csv` | {{ROWS:data/robustness.csv}} | The change to 2026 under another choice of buildings, or without a building link |
 | `results/open_recount_*.csv` | | Recount from the two open files alone, freehold flats and all flats |
 
-Each line follows a fixed set of buildings with a service-charge budget and 8+ contracts of the type in every year. The
+Each line follows a fixed set of buildings with a service-charge budget and enough contracts of the type in every year. The
 link from the service-charge register to buildings is Taza's own and is not published; no building's figures are included.
 Method and limits: `METHOD.md`. Columns: `DATA-DICTIONARY.md`. Ten quotable facts: `FACTS.md`.
 
