@@ -10,8 +10,8 @@ How the service charge and the rent moved in **the same Dubai apartment building
 new leases and renewals apart. Counted by Taza from open records of the Dubai Land Department (DLD).
 
 **From every base year between 2019 and 2025, the median service charge in the same buildings was higher in 2026, by 5%
-to 16%, while the rent on new leases ended anywhere between −6% and +71%.** Whether rents outran charges depends on the
-year you start from.
+to 16%, while the rent on new leases in them ended anywhere between −6% and +71%.** Whether rents outran charges depends
+on the year you start from.
 
 **[Open the interactive chart](https://taza-ae.github.io/dubai-service-charges-vs-rents/)** · **[Open the map of Dubai homes](https://taza.ae/)** · [summary.csv](data/summary.csv) · [Method](METHOD.md) · [Facts](FACTS.md) · [How to cite](#how-to-cite)
 
@@ -41,6 +41,8 @@ is that of the new-lease buildings; in the renewal buildings it is within a poin
 
 - **Charges crept up.** The city line stayed close to its 2019 level until 2022, then rose every year, by about 6% at most.
 - **Rents swung.** From 2019, new-lease rents were 23% down in 2021, 38% up in 2025, then eased in 2026.
+- **These buildings, not all of Dubai.** Our set shows −6.3% from 2025 and +0.2% from 2024. The same kind of count across the
+  whole city, by area and flat size, gives −1.0% and +7.4% (January to October of each year).
 - **The base year decides the story.** From 2020 or 2021, the bottom of the rent cycle, new-lease rents beat charges by
   about 50 points or more. From 2024 or 2025 the charge rose more than new-lease rents.
 - **In money, from 2019:** the charge added about AED 2 per sq ft a year, new-lease rent about AED 20. In 2026 the charge
@@ -115,8 +117,13 @@ filed, not what owners finally paid. More in [METHOD.md](METHOD.md).
 ## FAQ
 
 **Did service charges in Dubai rise faster than rents?** It depends on the base year. From 2019, no: charges +16%, new-lease
-rents +33%, renewals +22%. From 2024 or 2025, yes for new leases: charges rose 5 to 10% while new-lease rents were flat or
-lower.
+rents +33%, renewals +22%. From 2024 or 2025, yes for new leases in these buildings: charges rose 5 to 10% while new-lease
+rents were flat or lower.
+
+**The official rent index shows a rise from 2025. Why not here?** The Residential Rent Price Index of the Dubai Data and
+Statistics Establishment covers the whole city and behaves like a twelve-month average, so it still carries the rents of
+2025. The averaging is our inference from rebuilding the index; the publisher does not state it. See
+[METHOD.md](METHOD.md), section 7.
 
 **Why does the base year matter so much?** Rents fell in 2020 and 2021 and rose fast from 2022 to 2025. Charges moved little
 in those years and rose mostly from 2023. Starting at the bottom of the rent cycle makes rents look far ahead.
@@ -148,7 +155,7 @@ ways of reading them are shown here.
 
 <div dir="rtl" lang="ar">
 
-يتتبع هذا المستودع رسوم الخدمات والإيجارات في **نفس المباني السكنية في دبي** سنة بسنة من 2019 إلى 2026، انطلاقًا من كل سنة أساس، مع فصل العقود الجديدة عن عقود التجديد. من كل سنة أساس بين 2019 و2025 كانت رسوم الخدمات الوسيطة في 2026 أعلى بنسبة 5% إلى 16%، بينما تراوح تغيّر إيجار العقود الجديدة بين −6% و+71%. لذلك فإن الإجابة عن سؤال «هل ارتفعت الإيجارات أكثر من الرسوم؟» تتوقف على سنة البداية. المصدر: البيانات المفتوحة لدائرة الأراضي والأملاك في دبي، والحساب من شركة تازا. لا ينشر المستودع أرقام أي مبنى بعينه.
+يتتبع هذا المستودع رسوم الخدمات والإيجارات في **نفس المباني السكنية في دبي** سنة بسنة من 2019 إلى 2026، انطلاقًا من كل سنة أساس، مع فصل العقود الجديدة عن عقود التجديد. من كل سنة أساس بين 2019 و2025 كانت رسوم الخدمات الوسيطة في 2026 أعلى بنسبة 5% إلى 16%، بينما تراوح تغيّر إيجار العقود الجديدة في هذه المباني بين −6% و+71%. لذلك فإن الإجابة عن سؤال «هل ارتفعت الإيجارات أكثر من الرسوم؟» تتوقف على سنة البداية. المصدر: البيانات المفتوحة لدائرة الأراضي والأملاك في دبي، والحساب من شركة تازا. لا ينشر المستودع أرقام أي مبنى بعينه.
 
 </div>
 

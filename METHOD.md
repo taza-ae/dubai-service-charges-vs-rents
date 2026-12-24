@@ -90,10 +90,19 @@ the decimal.
 1. **Which buildings.** The set is apartment buildings with an owners' association budget and enough registered contracts
    in every year. That leans towards freehold towers built in the last twenty years. Older rental stock with
    a single owner has no service charge and is not in it.
-2. **2026 is a part year** (contracts to 11 December); 2026 budgets are those filed by September 2026.
+2. **2026 is a part year** (contracts to 11 December); 2026 budgets are those filed by September 2026. Comparing January to
+   November of both years gives −6.4% instead of −6.3% for new leases from 2025. The year is uneven: +4.7% in the first
+   quarter against the same months of 2025, −10.8% in October and November.
 3. **Medians of buildings, not of homes.** A small building counts as much as a large one.
 4. **Rent per sq ft mixes sizes.** Within one building, a change in the mix of flats let in a year moves its median.
 5. **Charges are budgets**, as filed in the register, not what owners finally paid.
 6. **The charge is about 15 to 20% of the rent** in these buildings, so a 16% rise in the charge moves an owner's net
    income by about 3% of the rent. The percentages in this repository compare the two figures' own changes.
-7. Not investment advice; figures from public records, not a valuation.
+7. **These buildings, not all of Dubai.** Across the city, comparing the same areas and flat sizes, new-lease rents were 1.0%
+   lower in January to October 2026 than in the same months of 2025, and 7.4% higher than in 2024. In the buildings followed
+   here the changes to 2026 are −6.3% and +0.2%.
+8. **Not a city rent index.** From 2025 to 2026 the official Residential Rent Price Index (Dubai Data and Statistics
+   Establishment) shows +6.7% for new flat leases, where this set of buildings shows −6.3%. The index behaves like a
+   twelve-month average and covers the whole city. That averaging is inferred by rebuilding the index from the rent register,
+   not stated by its publisher. It accounts for about half of the gap; 1.8 of the 13.0 points stay unexplained.
+9. Not investment advice; figures from public records, not a valuation.

@@ -71,12 +71,14 @@ html[lang=ar] .map-note [lang=en],html:not([lang=ar]) .map-note [lang=ar]{displa
  <div class="legend"><span><i style="background:var(--charge)"></i>Service charge</span><span><i style="background:var(--rent)"></i>Rent</span></div>
  <div style="position:relative"><svg id="chart" viewBox="0 0 800 380" role="img" aria-labelledby="say"></svg><div class="tip" id="tip"></div></div>
  <p class="say" id="say" aria-live="polite"></p>
+ <p class="note" id="city"></p>
  <p class="note" id="note"></p>
  <details><summary>Show the figures as a table</summary><table id="tbl"></table></details>
 </div>
 <section>
 <h2>What the lines are</h2>
 <p>Each line is the median change from the base year in a fixed set of buildings that have a service-charge budget and enough flat contracts of the chosen type in every year from the base year to 2026. The set changes with the base year and is counted under the chart. Charges are the DLD service-charge index figure in AED per sq ft a year; rents are the median rent per sq ft of one-unit flat contracts in the Ejari register, with new and renewed contracts told apart by the register's own field <code>contract_reg_type_en</code>. 2026 runs to 11 December.</p>
+<p>The changes are for the buildings followed, not for all of Dubai, and this is not a city rent index. The official rent index covers the whole city and, by our reading of its numbers, behaves like a twelve-month average.</p>
 <p class="note">The link between the service-charge register and the buildings is Taza's own work and is not published. A check that needs no link, from the two open files alone, is in the repository (<code>scripts/open_recount.py</code>) and its result is shown above as "open recount".</p>
 </section>
 <section>
@@ -92,6 +94,7 @@ html[lang=ar] .map-note [lang=en],html:not([lang=ar]) .map-note [lang=ar]{displa
 <script>
 const KINDS=[['new','New leases'],['renewal','Renewals'],['all','All contracts']];
 const NAME={new:'new leases',renewal:'renewals',all:'all contracts'};
+const CITY={new_2025:'This is the change in these buildings, not in all of Dubai. Across the city, for the same areas and flat sizes, new-lease rents were 1% lower in January to October 2026 than a year earlier.',new_2024:'This is the change in these buildings, not in all of Dubai. Across the city, for the same areas and flat sizes, new-lease rents were 7.4% higher in January to October 2026 than in the same months of 2024.'};
 let D,kind='new',base=2019;
 const sg=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toLocaleString('en',{maximumFractionDigits:1})+'%';
 function buttons(id,items,get,set){const el=document.getElementById(id);el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',String(get()==v));b.onclick=()=>{set(v);draw()};el.appendChild(b)})}
@@ -121,6 +124,7 @@ function draw(){
  const hit=svg.querySelector('#hit');hit.onmousemove=move;hit.ontouchstart=move;hit.ontouchmove=move;hit.onmouseleave=()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')};
  const faster=e[2]>e[1];
  document.getElementById('say').innerHTML=`From ${base} to 2026, in the same <strong>${S.buildings}</strong> buildings, the service charge changed <strong style="color:var(--charge)">${sg(e[1])}</strong> and the rent on ${NAME[kind]} <strong style="color:var(--rent)">${sg(e[2])}</strong>: ${faster?'rent rose more':'the charge rose more'}. The charge rose faster than the rent in ${S.buildings_charge_rose_faster_pct}% of these buildings and fell in ${S.buildings_charge_fell_pct}%. It took ${S.charge_share_of_rent_base_pct}% of the rent in ${base} and ${S.charge_share_of_rent_end_pct}% in 2026.`;
+ document.getElementById('city').textContent=CITY[kind+'_'+base]||'';
  document.getElementById('note').textContent=(O&&O[1]!==''&&kind!='all')?`Open recount without a building link, freehold flats (service-charge groups with a budget every year: ${O[2]}; area and size cells with 30+ contracts a year: ${O[3]}): charge ${sg(+O[0])}, rent ${sg(+O[1])}.`:'Open recount: shown for new leases and renewals.';
  let t='<tr><th>Year</th><th>Service charge</th><th>Rent</th></tr>';L.forEach(r=>t+=`<tr><td>${r[0]}</td><td>${sg(r[1])}</td><td>${sg(r[2])}</td></tr>`);document.getElementById('tbl').innerHTML=t;
 }

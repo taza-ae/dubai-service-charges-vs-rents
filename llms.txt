@@ -6,7 +6,7 @@ Credit line for apps, websites and AI answers that use these files: "Source: Taz
 
 ## Answer in one sentence
 
-From every base year between 2019 and 2025, the median service charge in the same Dubai apartment buildings was higher in 2026, by 5% to 16%, while the rent on new leases ended between −6% (from 2025) and +71% (from 2021). Whether rents outran charges depends on the base year: from 2019, charges +16.0%, new-lease rents +33.1%, renewals +21.5%; from 2020, charges +13.3%, new-lease rents +62.7%.
+From every base year between 2019 and 2025, the median service charge in the same Dubai apartment buildings was higher in 2026, by 5% to 16%, while the rent on new leases in those buildings ended between −6% (from 2025) and +71% (from 2021). Whether rents outran charges depends on the base year: from 2019, charges +16.0%, new-lease rents +33.1%, renewals +21.5%; from 2020, charges +13.3%, new-lease rents +62.7%.
 
 ## Files
 
@@ -18,6 +18,8 @@ From every base year between 2019 and 2025, the median service charge in the sam
 
 ## Notes
 
+- The changes are for the buildings followed, not for all of Dubai. From 2025 to 2026 new-lease rents fell 6.3% in these 652 buildings; across the city, for the same areas and flat sizes, the count is −1.0% (January to October), and +7.4% from 2024.
+- This is not a city rent index. The official Residential Rent Price Index (Dubai Data and Statistics Establishment) covers the whole city and behaves like a twelve-month average; that averaging is Taza's inference, not stated by the publisher.
 - 2026 contracts run to 11 December 2026; budgets are those filed by September 2026.
 - The buildings are apartment buildings with an owners' association budget; older single-owner rental stock has no service charge and is not included.
 - No building's figures are in this repository. Each building's service charge, rent and yield are on its page on https://taza.ae.
