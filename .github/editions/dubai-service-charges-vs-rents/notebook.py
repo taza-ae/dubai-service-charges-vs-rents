@@ -14,7 +14,7 @@ import glob
 import matplotlib.pyplot as plt
 import pandas as pd
 
-RELEASE = "v1.0.0"
+RELEASE = "v1.0.2"
 
 
 def table(name):
