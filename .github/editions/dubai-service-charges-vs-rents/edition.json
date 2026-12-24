@@ -30,7 +30,8 @@
     "llms.txt"
   ],
   "hf_images": [
-    "img/cover.png"
+    "img/cover.png",
+    "img/base-years-light.svg"
   ],
   "cover": ".github/social-preview.png",
   "hf_tags": [

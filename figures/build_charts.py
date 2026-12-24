@@ -54,23 +54,20 @@ def svg(W, H, th, title, desc, body):
             f'<rect width="{W}" height="{H}" fill="{th["bg"]}"/>' + "".join(body) + "</svg>\n")
 
 
-def base_years(th, neutral):
+def base_years(th):
     S = {(r["contract_type"], int(r["base_year"])): r for r in rows("summary.csv")}
     bases = list(range(2019, 2026))
     W, H = 900, 560
-    L, R, T, B = 120, 40, 118 if neutral else 100, 70
+    L, R, T, B = 120, 40, 118, 70
     vals = [float(S[(k, b)][c]) for b in bases for k in ("new", "renewal") for c in ("charge_change_pct", "rent_change_pct")]
     lo, hi = -20, 100
     X = lambda v: L + (v - lo) / (hi - lo) * (W - L - R)
     rowh = (H - T - B) / len(bases)
     Y = lambda i: T + rowh * (i + 0.5)
     o = []
-    if neutral:
-        o.append(f'<text x="{L - 100}" y="34" font-size="22" font-weight="bold" fill="{th["ink"]}">Dubai: change in service charge and rent to 2026, by base year</text>')
-        o.append(f'<text x="{L - 100}" y="60" font-size="15" fill="{th["ink2"]}">Median change in the same apartment buildings from each base year to 2026 (contracts to 11 Dec 2026)</text>')
-    else:
-        o.append(f'<text x="{L - 100}" y="40" font-size="22" font-weight="bold" fill="{th["ink"]}">Change to 2026, from each base year</text>')
-    ly = 86 if neutral else 70
+    o.append(f'<text x="{L - 100}" y="34" font-size="22" font-weight="bold" fill="{th["ink"]}">Dubai: change in service charge and rent to 2026, by base year</text>')
+    o.append(f'<text x="{L - 100}" y="60" font-size="15" fill="{th["ink2"]}">Median change in the same apartment buildings from each base year to 2026 (contracts to 11 Dec 2026)</text>')
+    ly = 86
     o.append(f'<circle cx="{L - 92}" cy="{ly}" r="7" fill="{th["charge"]}"/><text x="{L - 78}" y="{ly + 5}" font-size="15" fill="{th["ink"]}">Service charge</text>')
     o.append(f'<circle cx="{L + 62}" cy="{ly}" r="7" fill="{th["rent"]}"/><text x="{L + 76}" y="{ly + 5}" font-size="15" fill="{th["ink"]}">Rent, new leases</text>')
     o.append(f'<circle cx="{L + 228}" cy="{ly}" r="6" fill="{th["bg"]}" stroke="{th["rent"]}" stroke-width="2.5"/><text x="{L + 242}" y="{ly + 5}" font-size="15" fill="{th["ink"]}">Rent, renewals</text>')
@@ -96,23 +93,20 @@ def base_years(th, neutral):
     return svg(W, H, th, title, desc, o)
 
 
-def since_2019(th, neutral):
+def since_2019(th):
     D = {}
     for r in rows("city_lines.csv"):
         if r["base_year"] == "2019":
             D.setdefault(r["contract_type"], []).append((int(r["year"]), float(r["charge_change_pct"]), float(r["rent_change_pct"])))
     W, H = 900, 540
-    L, R, T, B = 70, 190, 110 if neutral else 80, 92
+    L, R, T, B = 70, 190, 110, 92
     lo, hi = -30, 40
     xs = [y for y, _, _ in D["new"]]
     X = lambda y: L + (y - xs[0]) / (xs[-1] - xs[0]) * (W - L - R)
     Y = lambda v: T + (hi - v) / (hi - lo) * (H - T - B)
     o = []
-    if neutral:
-        o.append(f'<text x="20" y="34" font-size="22" font-weight="bold" fill="{th["ink"]}">Dubai: service charges and rents since 2019</text>')
-        o.append(f'<text x="20" y="60" font-size="15" fill="{th["ink2"]}">Median change from 2019 in the same apartment buildings, every year (2026: contracts to 11 Dec)</text>')
-    else:
-        o.append(f'<text x="20" y="40" font-size="22" font-weight="bold" fill="{th["ink"]}">From 2019, year by year</text>')
+    o.append(f'<text x="20" y="34" font-size="22" font-weight="bold" fill="{th["ink"]}">Dubai: service charges and rents since 2019</text>')
+    o.append(f'<text x="20" y="60" font-size="15" fill="{th["ink2"]}">Median change from 2019 in the same apartment buildings, every year (2026: contracts to 11 Dec)</text>')
     for v in range(lo, hi + 1, 10):
         o.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{th["axis"] if v == 0 else th["grid"]}" stroke-width="{1.3 if v == 0 else 1}"/>')
         o.append(f'<text x="{L - 10}" y="{Y(v) + 5:.1f}" text-anchor="end" font-size="13" fill="{th["ink2"]}">{pct(v) if v else "0%"}</text>')
@@ -143,9 +137,95 @@ def since_2019(th, neutral):
     return svg(W, H, th, title, desc, o)
 
 
+def readme_pct(v):
+    s = pct(v)
+    return "0%" if s in ("+0%", "−0%") else s
+
+
+def base_years_readme(th):
+    """README version: large type for a phone, the numbers in columns beside the dots."""
+    S = {(r["contract_type"], int(r["base_year"])): r for r in rows("summary.csv")}
+    bases = list(range(2019, 2026))
+    W, H = 680, 520
+    L, PR, T, B = 84, 442, 112, 58
+    cols = [500, 572, 644]
+    lo, hi = -20, 80
+    X = lambda v: L + (v - lo) / (hi - lo) * (PR - L)
+    rowh = (H - T - B) / len(bases)
+    Y = lambda i: T + rowh * (i + 0.5)
+
+    def mark(x, y, k, r=8):
+        if k == "renewal":
+            return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r - 1}" fill="{th["bg"]}" stroke="{th["rent"]}" stroke-width="3"/>'
+        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{th["charge" if k == "charge" else "rent"]}" stroke="{th["bg"]}" stroke-width="2"/>'
+
+    o = [f'<text x="20" y="38" font-size="23" font-weight="bold" fill="{th["ink"]}">Change to 2026, from each base year</text>']
+    for x, k, name in ((30, "charge", "Service charge"), (208, "new", "Rent, new leases"), (408, "renewal", "Rent, renewals")):
+        o.append(mark(x, 70, k) + f'<text x="{x + 15}" y="76" font-size="17" fill="{th["ink"]}">{name}</text>')
+    for v in range(lo, hi + 1, 20):
+        o.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H - B}" stroke="{th["axis"] if v == 0 else th["grid"]}" stroke-width="{1.3 if v == 0 else 1}"/>')
+        o.append(f'<text x="{X(v):.1f}" y="{H - B + 24}" text-anchor="middle" font-size="16" fill="{th["ink2"]}">{pct(v) if v else "0%"}</text>')
+    for x, k in zip(cols, ("charge", "new", "renewal")):
+        o.append(mark(x, T - 6, k, 7))
+    for i, b in enumerate(bases):
+        v = {"charge": float(S[("new", b)]["charge_change_pct"]), "new": float(S[("new", b)]["rent_change_pct"]),
+             "renewal": float(S[("renewal", b)]["rent_change_pct"])}
+        y = Y(i)
+        o.append(f'<text x="20" y="{y + 6:.1f}" font-size="18" font-weight="bold" fill="{th["ink"]}">{b}</text>')
+        o.append(f'<line x1="{X(min(v.values())):.1f}" x2="{X(max(v.values())):.1f}" y1="{y:.1f}" y2="{y:.1f}" stroke="{th["grid"]}" stroke-width="5" stroke-linecap="round"/>')
+        o += [mark(X(v[k]), y, k, 9) for k in ("renewal", "new", "charge")]
+        o += [f'<text x="{x}" y="{y + 6:.1f}" text-anchor="middle" font-size="18" fill="{th["ink"]}">{readme_pct(v[k])}</text>' for x, k in zip(cols, v)]
+    o.append(f'<text x="20" y="{H - 8}" font-size="13" fill="{th["ink2"]}">Dubai Land Department open data; figures by Taza (taza.ae)</text>')
+    title = "Dubai service charges and rents: change to 2026 by base year"
+    desc = ("For each base year 2019 to 2025, median change to 2026 in the same apartment buildings: service charge, rent on new "
+            "leases and rent on renewals. " + "; ".join(f"from {b}: charge {readme_pct(S[('new', b)]['charge_change_pct'])}, new {readme_pct(S[('new', b)]['rent_change_pct'])}, renewals {readme_pct(S[('renewal', b)]['rent_change_pct'])}" for b in bases))
+    return svg(W, H, th, title, desc, o)
+
+
+def since_2019_readme(th):
+    """README version: large type for a phone."""
+    D = {}
+    for r in rows("city_lines.csv"):
+        if r["base_year"] == "2019":
+            D.setdefault(r["contract_type"], []).append((int(r["year"]), float(r["charge_change_pct"]), float(r["rent_change_pct"])))
+    W, H = 680, 470
+    L, R, T, B = 70, 158, 66, 62
+    lo, hi = -30, 40
+    xs = [y for y, _, _ in D["new"]]
+    X = lambda y: L + (y - xs[0]) / (xs[-1] - xs[0]) * (W - L - R)
+    Y = lambda v: T + (hi - v) / (hi - lo) * (H - T - B)
+    o = [f'<text x="20" y="38" font-size="23" font-weight="bold" fill="{th["ink"]}">From 2019, year by year</text>']
+    for v in range(lo, hi + 1, 10):
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{th["axis"] if v == 0 else th["grid"]}" stroke-width="{1.3 if v == 0 else 1}"/>')
+        o.append(f'<text x="{L - 10}" y="{Y(v) + 6:.1f}" text-anchor="end" font-size="16" fill="{th["ink2"]}">{pct(v) if v else "0%"}</text>')
+    for y in xs:
+        o.append(f'<text x="{X(y):.1f}" y="{H - B + 26}" text-anchor="middle" font-size="16" fill="{th["ink2"]}">{y}</text>')
+    series = [("Service charge", th["charge"], "", [(y, c) for y, c, _ in D["new"]]),
+              ("Rent, new leases", th["rent"], "", [(y, r) for y, _, r in D["new"]]),
+              ("Rent, renewals", th["rent"], "6 5", [(y, r) for y, _, r in D["renewal"]])]
+    ends = []
+    for name, col, dash, pts in series:
+        d = "".join(("M" if i == 0 else "L") + f"{X(y):.1f},{Y(v):.1f}" for i, (y, v) in enumerate(pts))
+        o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round"' + (f' stroke-dasharray="{dash}"' if dash else "") + "/>")
+        for y, v in pts:
+            o.append(f'<circle cx="{X(y):.1f}" cy="{Y(v):.1f}" r="5" fill="{col if not dash else th["bg"]}" stroke="{th["bg"] if not dash else col}" stroke-width="2"/>')
+        ends.append([Y(pts[-1][1]), name, pts[-1][1], col])
+    ends.sort()
+    for i in range(1, len(ends)):
+        if ends[i][0] - ends[i - 1][0] < 46: ends[i][0] = ends[i - 1][0] + 46
+    for yy, name, v, col in ends:
+        o.append(f'<text x="{W - R + 16}" y="{yy + 2:.1f}" font-size="19" font-weight="bold" fill="{th["ink"]}">{pct(v)}</text>')
+        o.append(f'<text x="{W - R + 16}" y="{yy + 21:.1f}" font-size="16" fill="{th["ink2"]}">{t(name)}</text>')
+    o.append(f'<text x="20" y="{H - 8}" font-size="13" fill="{th["ink2"]}">Dubai Land Department open data; figures by Taza (taza.ae)</text>')
+    title = "Dubai service charges and rents since 2019"
+    desc = "Median change from 2019 in the same apartment buildings. " + "; ".join(
+        f"{y}: charge {pct(c)}, new {pct(r)}, renewals {pct(dict((a, b) for a, _, b in D['renewal'])[y])}" for y, c, r in D["new"])
+    return svg(W, H, th, title, desc, o)
+
+
 if __name__ == "__main__":
-    write_if_changed(os.path.join(HERE, "Dubai_service_charges_vs_rents_by_base_year.svg"), base_years(THEMES["neutral"], True))
-    write_if_changed(os.path.join(HERE, "Dubai_service_charges_vs_rents_since_2019.svg"), since_2019(THEMES["neutral"], True))
+    write_if_changed(os.path.join(HERE, "Dubai_service_charges_vs_rents_by_base_year.svg"), base_years(THEMES["neutral"]))
+    write_if_changed(os.path.join(HERE, "Dubai_service_charges_vs_rents_since_2019.svg"), since_2019(THEMES["neutral"]))
     for mode in ("light", "dark"):
-        write_if_changed(os.path.join(ROOT, "img", f"base-years-{mode}.svg"), base_years(THEMES[mode], False))
-        write_if_changed(os.path.join(ROOT, "img", f"since-2019-{mode}.svg"), since_2019(THEMES[mode], False))
+        write_if_changed(os.path.join(ROOT, "img", f"base-years-{mode}.svg"), base_years_readme(THEMES[mode]))
+        write_if_changed(os.path.join(ROOT, "img", f"since-2019-{mode}.svg"), since_2019_readme(THEMES[mode]))

@@ -9,6 +9,9 @@
 <link rel="canonical" href="https://taza-ae.github.io/dubai-service-charges-vs-rents/">
 <meta property="og:title" content="Dubai service charges vs rents: pick your base year">
 <meta property="og:description" content="Charges crept up from every base year; rents swung. Same buildings, every year, Dubai Land Department open data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taza-ae.github.io/dubai-service-charges-vs-rents/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://raw.githubusercontent.com/taza-ae/dubai-service-charges-vs-rents/main/img/social-preview.png">
 <style>
 :root{--bg:#f4f7f9;--card:#fff;--ink:#14213a;--ink2:#4d5b70;--grid:#e3e8ee;--axis:#9aa6b5;--charge:#D9541E;--rent:#008C7E;--chip:#eef2f6;--chipOn:#14213a;--chipOnInk:#fff;--navy:#102a52}
@@ -36,6 +39,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .note{color:var(--ink2);font-size:14px;margin-top:8px}
 .tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--grid);border-radius:8px;padding:7px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;white-space:nowrap}
 .tip i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+@media (max-width:480px){.ctrl>div{width:100%}#base{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#base button{padding:6px 0;font-size:13px}}
 details{margin-top:16px}summary{cursor:pointer;color:var(--ink2);font-size:14px}
 table{border-collapse:collapse;margin-top:8px;font-size:14px;width:100%}
 th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
@@ -77,14 +81,14 @@ html[lang=ar] .map-note [lang=en],html:not([lang=ar]) .map-note [lang=ar]{displa
 </section>
 <section>
 <h2>Data and method</h2>
-<p><a href="https://github.com/taza-ae/dubai-service-charges-vs-rents">github.com/taza-ae/dubai-service-charges-vs-rents</a>: tables, method, limits, how to cite. Service charges of a single building are on its page on <a href="https://taza.ae/">taza.ae</a>; what is left of the rent after the charge is in the study <a href="https://taza.ae/research/dubai-net-yields-2026/">Dubai net rental yields</a>.</p>
+<p><a href="https://github.com/taza-ae/dubai-service-charges-vs-rents">github.com/taza-ae/dubai-service-charges-vs-rents</a>: tables, method, limits, how to cite. Service charges of a single building are on its page on <a href="https://taza.ae/">taza.ae</a>; the studies on taza.ae: <a href="https://taza.ae/research/dubai-service-charges-against-rents/">service charges against rents</a> and <a href="https://taza.ae/research/dubai-net-yields-2026/">net rental yields</a>.</p>
 </section>
 <aside class="map-note">
-<h2>How I compare two waterfront buildings</h2>
-<p>I start with a building in <a href="https://taza.ae/dubai/dubai-harbour/">Dubai Harbour</a> and one on <a href="https://taza.ae/dubai/bluewaters-island/">Bluewaters Island</a>. I multiply each annual charge per square foot by the area billed, then divide by that flat’s annual rent. That gives me the share of rent the charge takes in each building.</p>
+<h2>Try it on two waterfront areas</h2>
+<p>On the map, open a building in <a href="https://taza.ae/dubai/dubai-harbour/">Dubai Harbour</a> and one on <a href="https://taza.ae/dubai/bluewaters-island/">Bluewaters Island</a>. Multiply each service charge per sq ft by the size of the flat, then divide by its yearly rent: that is the share of the rent the charge takes.</p>
 </aside>
 </div></main>
-<footer><div class="wrap">I build the Taza property map and publish my data and tools for Dubai. I also help people let and sell homes in Dubai through Taza. Source of the records: Dubai Land Department open data (Open Data Licence); figures by Taza, CC BY 4.0. Not investment advice.</div></footer>
+<footer><div class="wrap">Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. It also helps people let and sell homes in Dubai. Source of the records: Dubai Land Department open data (Open Data Licence); figures by Taza, CC BY 4.0. Not investment advice.</div></footer>
 <script>
 const KINDS=[['new','New leases'],['renewal','Renewals'],['all','All contracts']];
 const NAME={new:'new leases',renewal:'renewals',all:'all contracts'};
