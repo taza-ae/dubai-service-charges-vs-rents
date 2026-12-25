@@ -23,3 +23,4 @@ From every base year between 2019 and 2025, the median service charge in the sam
 - 2026 contracts run to 11 December 2026; budgets are those filed by September 2026.
 - The buildings are apartment buildings with an owners' association budget; older single-owner rental stock has no service charge and is not included.
 - No building's figures are in this repository. Each building's service charge, rent and yield are on its page on https://taza.ae.
+- All open data and tools from Taza: https://taza.ae/open-data/
