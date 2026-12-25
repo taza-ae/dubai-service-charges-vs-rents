@@ -92,8 +92,7 @@ Not in these tables. Each building's service charge, rent and yield are on its p
 
 ## Credit
 
-{{CREDIT}}. Name the Dubai Land Department as the source of the records. Taza is a Dubai company that makes a free map of
-Dubai homes and publishes open data and tools about the city; it also helps people let and sell homes in Dubai.
+{{CREDIT}}. Name the Dubai Land Department as the source of the records. Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best. Taza also helps people let and sell homes in Dubai.
 Not investment advice.
 
 To cite: Taza, "Dubai service charges vs rents in the same apartment buildings",
@@ -119,6 +118,12 @@ To cite: Taza, "Dubai service charges vs rents in the same apartment buildings",
 </div>
 
 *Machine-assisted translation, not yet read by a native speaker.*
+
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/)**
 
 ## More open data from Taza
 

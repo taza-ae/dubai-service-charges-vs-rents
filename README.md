@@ -133,9 +133,14 @@ in those years and rose mostly from 2023. Starting at the bottom of the rent cyc
 **Can I get the figures of one building?** Not in this repository. Each building's service charge, rent and yield are on its
 page on [taza.ae](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme).
 
-**Who made this?** Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the
-city. Taza also helps people let and sell homes in Dubai, so it has an interest in how owners read these figures; both
+**Who made this?** Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best. Taza also helps people let and sell homes in Dubai, so it has an interest in how owners read these figures; both
 ways of reading them are shown here.
+
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=about)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=about)**
 
 ## More open data from Taza
 
@@ -195,6 +200,3 @@ GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CI
 - Figures from public records; not investment, legal or tax advice and not a valuation.
 - No management company, building or person is named in this repository.
 - Editions and corrections: [CHANGELOG.md](CHANGELOG.md). Questions: [open an issue](https://github.com/taza-ae/dubai-service-charges-vs-rents/issues/new) or write to info@taza.ae
-
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
-[taza.ae](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme)
