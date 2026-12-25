@@ -148,8 +148,9 @@ ways of reading them are shown here.
 - [Dubai's official price and rent indices](https://github.com/taza-ae/dubai-official-indices): the published home
   price and rent indices in one tidy table
 - [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
-- Studies on taza.ae: [service charges against rents](https://taza.ae/research/dubai-service-charges-against-rents/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme) and
-  [net rental yields](https://taza.ae/research/dubai-net-yields-2026/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme)
+
+Studies on taza.ae: [service charges against rents](https://taza.ae/research/dubai-service-charges-against-rents/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme) and
+[net rental yields](https://taza.ae/research/dubai-net-yields-2026/?utm_source=github&utm_medium=referral&utm_campaign=dubai-service-charges-vs-rents&utm_content=readme)
 
 ## ملخص بالعربية
 
